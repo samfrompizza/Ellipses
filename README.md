@@ -1,19 +1,9 @@
-# Решение задачи на определение объекта с помощью методов классического Computer Vision
+# Ellipse Detection in Noisy Images
 
-## Условие
+A classical computer vision experiment on synthetic 32 × 400 range–velocity images. The task is to localize faint objects against background noise of comparable intensity.
 
-**Обнаружение цели на матрице "Дальность-скорость"**
+The [notebook](ellipses.ipynb) generates test scenes, applies median and morphological filtering, fits ellipses to the remaining contours with OpenCV, and evaluates the detections against the generated objects.
 
-Работа будет происходить с изображениями размером 32x400 пикселей со случайными объектами (по размеру, форме и интенсивности). Интенсивность объектов: 10-50 из 255. 
+![Example of two detections in a synthetic scene](results/normal_noise_level/2_elps_good/untitled.png)
 
-Объекты могут быть различных форм и размеров, их можно хоть кисточкой в фотошопе нарисовать. 
-
-Объекты находятся на фоне шума. Средняя интенсивность шума – такая же (или почти такая же) как у объектов. Это важно, чтобы объекты не выделялись на фоне просто пороговой обработкой. 
-
-## О решении
-
-- С помощью медианной фильтрации, пороговой обработки и морфологической обработки произведена фильтрацию, затем, пользуясь функционалом библиотеки cv2, зафиттированы оставшиеся объекты эллипсами
-
-- Посчитаны метрики с помощью примитивной аналитической геометрии
-
-- Произведены тесты и варьирование коэффициентов. Результаты работы модели сохранены в директории results, итоги подведены в [презентации](https://docs.google.com/presentation/d/15aaqymJL7ztBspYfCMyOjq7QWuv4LiFT_GpDIFHKDmA/edit?usp=sharing)
+The [results](results) include both successful and failed detections at multiple noise levels.
